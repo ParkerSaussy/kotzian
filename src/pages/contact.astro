@@ -1,0 +1,105 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageFrame from '../components/PageFrame.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Layout
+	title="Contact | Nick Kotzian"
+	description="Get in touch with Nick Kotzian about sales or hospitality opportunities."
+>
+	<PageFrame title="Let's Connect" showBackHome>
+		<section class="contact-wrap page-content">
+			<img class="hero-image soft-background-image" src="/images/bar-scene-warm.jpg" alt="" aria-hidden="true" />
+			<div class="section-content">
+				<p>
+					I'm always glad to talk shop, whether it's about a sales role, a hospitality
+					team, or something in between. The fastest way to reach me is below.
+				</p>
+				<ul class="contact-links">
+					<li>
+						<a href="mailto:nick.kotzian@example.com">
+							<Icon name="mail" />
+							<span>nick.kotzian@example.com</span>
+						</a>
+					</li>
+					<li class="contact-note">
+						<Icon name="phone" />
+						<span>Phone available upon request</span>
+					</li>
+					<li class="contact-note">
+						<Icon name="location" />
+						<span>Open to local and regional opportunities</span>
+					</li>
+				</ul>
+				<p class="resume-note">References and a full work history are available on request.</p>
+			</div>
+		</section>
+	</PageFrame>
+</Layout>
+
+<style>
+	.contact-wrap {
+		position: relative;
+		isolation: isolate;
+		text-align: center;
+	}
+
+	.hero-image {
+		position: absolute;
+		inset: -1.5rem -4% auto;
+		height: 70%;
+		z-index: -1;
+	}
+
+	.section-content {
+		max-width: 32rem;
+		margin: 0 auto;
+	}
+
+	.contact-links {
+		list-style: none;
+		margin: 2rem 0 0;
+		padding: 0;
+		display: grid;
+		justify-content: center;
+		gap: 1.25rem;
+		text-align: left;
+	}
+
+	.contact-links a,
+	.contact-note {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.65em;
+		font-size: 1.125rem;
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.contact-note {
+		color: var(--color-text-muted);
+	}
+
+	.contact-links a:hover,
+	.contact-links a:focus-visible {
+		color: var(--color-primary);
+	}
+
+	.contact-links :global(svg) {
+		width: 1.5rem;
+		height: 1.5rem;
+		flex-shrink: 0;
+		color: var(--color-primary);
+	}
+
+	.contact-note :global(svg) {
+		color: var(--color-text-muted);
+	}
+
+	.resume-note {
+		margin-top: 2rem;
+		color: var(--color-text-muted);
+		font-size: 0.9375rem;
+	}
+</style>

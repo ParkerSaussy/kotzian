@@ -1,0 +1,247 @@
+@font-face {
+	font-family: 'Inter';
+	src: url('/fonts/inter-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 300 800;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Playfair Display';
+	src: url('/fonts/playfair-display-latin.woff2') format('woff2');
+	font-style: normal;
+	font-weight: 400 900;
+	font-display: swap;
+}
+
+:root {
+	--font-family: 'Inter', -apple-system, 'Segoe UI', Arial, sans-serif;
+	--font-family-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+	--font-size-body: 1.0625rem;
+
+	/* A warm, well-worn palette: polished brass, aged wine, and dark walnut, */
+	/* evoking a dining room and sales floor shaped by years on the job. */
+	--color-primary: #cf9a4e;
+	--color-secondary: #9a2d33;
+	--color-background: #1b140f;
+	--color-text: #f1e6d6;
+	--color-text-muted: #c6b39b;
+	--color-on-accent: #1b140f;
+	--color-surface: #2a2019;
+	--color-surface-hover: #362a20;
+	--color-border: #5a4733;
+	--color-shadow: rgb(0 0 0 / 45%);
+	--color-transparent: transparent;
+
+	--gradient-accent: linear-gradient(83deg, var(--color-primary), var(--color-secondary));
+	--gradient-text: linear-gradient(14deg, var(--color-primary), #e3bd7c);
+	--gradient-border: linear-gradient(155deg, var(--color-primary), var(--color-secondary));
+	--gradient-background:
+		radial-gradient(ellipse at top left, color-mix(in srgb, var(--color-primary) 10%, var(--color-transparent)), var(--color-transparent) 60%),
+		radial-gradient(ellipse at bottom right, color-mix(in srgb, var(--color-secondary) 14%, var(--color-transparent)), var(--color-transparent) 65%);
+
+	color-scheme: dark;
+}
+
+html,
+body {
+	margin: 0;
+	width: 100%;
+	min-height: 100%;
+}
+
+html {
+	font-family: var(--font-family);
+	background-color: var(--color-background);
+	color: var(--color-text);
+}
+
+body {
+	isolation: isolate;
+	display: grid;
+	grid-template-rows: minmax(0, 1fr) auto;
+	min-height: 100svh;
+	/* A faint woodgrain-like banding behind every page, under the per-page photography. */
+	background-image:
+		repeating-linear-gradient(
+			95deg,
+			color-mix(in srgb, #000000 10%, var(--color-transparent)) 0px,
+			color-mix(in srgb, #000000 10%, var(--color-transparent)) 1px,
+			var(--color-transparent) 1px,
+			var(--color-transparent) 7px
+		);
+	background-attachment: fixed;
+}
+
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -2;
+	pointer-events: none;
+	background-color: var(--color-background);
+	background-image: var(--gradient-background);
+	background-position: center;
+	background-size: 100% 100%;
+	background-repeat: no-repeat;
+}
+
+a {
+	color: var(--color-primary);
+}
+
+a:hover {
+	color: var(--color-secondary);
+}
+
+a:focus-visible,
+summary:focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 4px;
+}
+
+input,
+select,
+textarea {
+	font-family: var(--font-family);
+}
+
+code,
+pre {
+	font-family: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--font-family-heading);
+	font-weight: 700;
+}
+
+button,
+.button,
+summary,
+nav a {
+	font-family: var(--font-family);
+}
+
+::selection {
+	background: var(--color-primary);
+	color: var(--color-on-accent);
+}
+
+.site-footer {
+	position: relative;
+	z-index: 1;
+	padding: 1rem 1.5rem;
+	text-align: center;
+	color: var(--color-text-muted);
+	font-family: var(--font-family);
+	line-height: 1.5;
+}
+
+.site-footer small {
+	font-size: 0.6875rem;
+	letter-spacing: 0.02em;
+}
+
+.page-content {
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 6rem 1.5rem 3rem;
+	font-family: var(--font-family);
+	color: var(--color-text);
+	line-height: 1.65;
+}
+
+.page-frame {
+	min-height: 100%;
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+}
+
+.page-heading {
+	position: relative;
+	padding: clamp(4.5rem, 15svh, 7.5rem) max(1.5rem, calc((100% - 912px) / 2)) clamp(0.75rem, 2svh, 1.5rem);
+	text-align: center;
+	z-index: 1;
+}
+
+.page-heading h1 {
+	font-size: clamp(1.6rem, 1.2rem + 2vw, 3rem);
+	margin: 0 auto;
+	overflow-wrap: anywhere;
+}
+
+.page-heading p {
+	max-width: 40rem;
+	margin: 0.75rem auto 0;
+	color: var(--color-text-muted);
+	font-size: clamp(0.9375rem, 0.875rem + 0.4vw, 1.125rem);
+}
+
+h1 {
+	color: var(--color-primary);
+	width: fit-content;
+	max-width: 100%;
+	filter: drop-shadow(0 1px 10px color-mix(in srgb, #000000 55%, var(--color-transparent)));
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+	.page-heading h1 {
+		background-image: var(--gradient-text);
+		background-clip: text;
+		-webkit-background-clip: text;
+		color: var(--color-transparent);
+	}
+}
+
+main :is(p, dt, dd, li) {
+	font-size: var(--font-size-body);
+	line-height: 1.65;
+}
+
+/* A soft, masked hero photograph reused behind several page headers and panels, */
+/* matching how a dining room or bar photo fades into the surrounding décor. */
+.soft-background-image {
+	object-fit: cover;
+	opacity: 0.4;
+	pointer-events: none;
+	-webkit-mask-image:
+		linear-gradient(to right, transparent, black 12%, black 88%, transparent),
+		linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+	-webkit-mask-composite: source-in;
+	mask-image:
+		linear-gradient(to right, transparent, black 12%, black 88%, transparent),
+		linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+	mask-composite: intersect;
+}
+
+/* A subtle stitched-leather texture used to line cards and panels, */
+/* recalling booth upholstery and a worn bar top. */
+.leather-panel {
+	position: relative;
+	isolation: isolate;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+}
+
+.leather-panel::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image: linear-gradient(color-mix(in srgb, var(--color-surface) 82%, var(--color-transparent)), color-mix(in srgb, var(--color-surface) 92%, var(--color-transparent))), url('/images/leather-texture.jpg');
+	background-size: cover;
+	background-position: center;
+	opacity: 0.55;
+}
+
+@media (max-width: 600px) {
+	.page-heading {
+		padding-top: clamp(4rem, 13svh, 6rem);
+	}
+}

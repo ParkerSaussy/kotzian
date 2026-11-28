@@ -1,0 +1,44 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import HamburgerMenu from '../components/HamburgerMenu.astro';
+import '../global.css';
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<meta name="description" content={description} />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<ClientRouter />
+	</head>
+	<body>
+		<HamburgerMenu />
+		<slot />
+		<footer class="site-footer">
+			<small><em>&copy; Nick Kotzian <time data-footer-year>{new Date().getFullYear()}</time>. Built with <a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a></em></small>
+		</footer>
+	</body>
+</html>
+
+<script>
+	function updateFooterYear() {
+		const year = document.querySelector('[data-footer-year]');
+		if (year) {
+			year.textContent = String(new Date().getFullYear());
+		}
+	}
+
+	updateFooterYear();
+	document.addEventListener('astro:page-load', updateFooterYear);
+</script>

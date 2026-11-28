@@ -1,0 +1,50 @@
+---
+import BackLink from './BackLink.astro';
+
+interface Props {
+	title?: string;
+	tagline?: string;
+	showBackHome?: boolean;
+}
+
+const { title, tagline, showBackHome = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<main class="page-frame">
+	<header class="page-heading">
+		<slot name="heading">
+			{showBackHome ? (
+				<div class="home-back-heading">
+					<BackLink href={base} label="Back to Home" showLabel />
+					<h1>{title}</h1>
+					{tagline && <p>{tagline}</p>}
+				</div>
+			) : (
+				<>
+					<h1>{title}</h1>
+					{tagline && <p>{tagline}</p>}
+				</>
+			)}
+		</slot>
+	</header>
+	<div class="page-panels">
+		<slot />
+	</div>
+</main>
+
+<style>
+	.home-back-heading {
+		position: relative;
+	}
+
+	.page-panels {
+		overflow-y: auto;
+	}
+
+	@media (max-width: 1000px) {
+		.home-back-heading {
+			margin-top: 1rem;
+		}
+	}
+</style>

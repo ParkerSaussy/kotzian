@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageFrame from '../components/PageFrame.astro';
+import Icon from '../components/Icon.astro';
+import { skillGroups } from '../lib/skills';
+---
+
+<Layout
+	title="Skills | Nick Kotzian"
+	description="Skills Nick Kotzian brings to sales and hospitality roles, from consultative selling to guest service and team leadership."
+>
+	<PageFrame
+		title="Skills"
+		tagline="What nearly two decades on the floor, behind the bar, and on the sales counter teach you."
+		showBackHome
+	>
+		<div class="skills-wrap page-content">
+			<img class="hero-image soft-background-image" src="/images/pouring-whiskey.jpg" alt="" aria-hidden="true" />
+			<div class="skills-grid">
+				{skillGroups.map((group) => (
+					<details class="skill-card leather-panel" name="skills">
+						<summary>
+							<span class="skill-label">
+								<Icon name={group.icon} />
+								<span>{group.label}</span>
+							</span>
+							<span class="skill-indicator" aria-hidden="true">
+								<span class="skill-plus">+</span>
+								<span class="skill-minus">&minus;</span>
+							</span>
+						</summary>
+						<ul class="skill-list">
+							{group.items.map((item) => <li class="skill-pill">{item}</li>)}
+						</ul>
+					</details>
+				))}
+			</div>
+		</div>
+	</PageFrame>
+</Layout>
+
+<style>
+	.skills-wrap {
+		position: relative;
+	}
+
+	.hero-image {
+		position: absolute;
+		top: -2.5rem;
+		left: -6%;
+		width: 50%;
+		height: 55%;
+		z-index: -1;
+	}
+
+	.skills-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+		gap: 1.25rem;
+	}
+
+	.skill-card {
+		border-radius: 10px;
+		overflow: hidden;
+	}
+
+	.skill-card summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding: 1.1rem 1.25rem;
+		cursor: pointer;
+		list-style: none;
+		font-family: var(--font-family-heading);
+		font-weight: 700;
+		font-size: 1.0625rem;
+		transition: color 0.2s ease;
+	}
+
+	.skill-card summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.skill-label {
+		display: flex;
+		align-items: center;
+		gap: 0.6em;
+	}
+
+	.skill-label :global(svg) {
+		width: 1.3em;
+		height: 1.3em;
+		color: var(--color-primary);
+		flex: 0 0 auto;
+	}
+
+	.skill-card:hover summary,
+	.skill-card summary:focus-visible,
+	.skill-card[open] summary {
+		color: var(--color-primary);
+	}
+
+	.skill-indicator {
+		font-size: 1.25rem;
+		line-height: 1;
+	}
+
+	.skill-minus {
+		display: none;
+	}
+
+	.skill-card[open] .skill-plus {
+		display: none;
+	}
+
+	.skill-card[open] .skill-minus {
+		display: inline;
+	}
+
+	.skill-list {
+		margin: 0;
+		padding: 0 1.25rem 1.25rem;
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.skill-pill {
+		padding: 0.3rem 0.65rem;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--color-secondary) 55%, black);
+		color: var(--color-text);
+		font-size: 0.8125rem;
+	}
+
+	@media (max-width: 700px) {
+		.hero-image {
+			display: none;
+		}
+	}
+</style>

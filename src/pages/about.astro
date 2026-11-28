@@ -1,0 +1,113 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageFrame from '../components/PageFrame.astro';
+---
+
+<Layout
+	title="About | Nick Kotzian"
+	description="About Nick Kotzian, an experienced salesman and hospitality professional who leads with patience, warmth, and genuine curiosity about people."
+>
+	<PageFrame title="About Nick" showBackHome>
+		<section class="image-panel page-content" aria-labelledby="summary-heading">
+			<img class="panel-image soft-background-image" src="/images/restaurant-interior.jpg" alt="" aria-hidden="true" />
+			<div class="section-content">
+				<h2 id="summary-heading">I've spent my career where sales and hospitality meet.</h2>
+				<p>
+					Most of what I know about selling, I learned on a restaurant floor, and most of
+					what I know about hospitality, I learned behind a sales counter. Both jobs come
+					down to the same thing: pay attention, be honest, and make people feel taken
+					care of.
+				</p>
+				<p>
+					Over the years I've worked the floor, tended bar, managed a dining room, and
+					carried a sales quota — often more than one of those at the same time. I've
+					learned to read a room quickly, stay calm when things get busy, and follow
+					through long after the sale or the shift is over.
+				</p>
+			</div>
+		</section>
+
+		<section class="leather-panel personal-section" aria-labelledby="personal-heading">
+			<div class="section-content page-content">
+				<h2 id="personal-heading">How I work.</h2>
+				<p>
+					I lead with patience and a genuine interest in people. I'd rather ask a few good
+					questions than deliver a pitch, and I've found that approach tends to earn
+					trust faster than pressure ever does.
+				</p>
+				<p>
+					I'm comfortable training someone new on their first shift and just as
+					comfortable handling a frustrated guest or closing out a long week of
+					inventory and scheduling. I like being useful, and I like a full room.
+				</p>
+				<p>
+					Outside of work, I enjoy cooking for friends, staying active outdoors, and
+					following good local sports. I'm always up for a conversation — it's a habit
+					the job never let me break.
+				</p>
+			</div>
+		</section>
+	</PageFrame>
+</Layout>
+
+<style>
+	section {
+		box-sizing: border-box;
+		max-width: 960px;
+		margin: 0 auto;
+	}
+
+	.image-panel {
+		position: relative;
+		isolation: isolate;
+		padding-top: 3rem;
+	}
+
+	.panel-image {
+		position: absolute;
+		top: 50%;
+		right: -5%;
+		width: 65%;
+		height: 85%;
+		transform: translateY(-50%);
+	}
+
+	.image-panel .section-content {
+		position: relative;
+		max-width: 34rem;
+	}
+
+	.personal-section {
+		margin-top: 1rem;
+		margin-bottom: 3rem;
+		border-radius: 14px;
+		box-shadow: 0 8px 28px var(--color-shadow);
+	}
+
+	.personal-section .page-content {
+		padding: 2.5rem 2rem;
+	}
+
+	h2 {
+		color: var(--color-primary);
+		font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
+		line-height: 1.35;
+		margin: 0 0 1.25rem;
+	}
+
+	.section-content p + p {
+		margin-top: 1rem;
+	}
+
+	@media (max-width: 700px) {
+		.panel-image {
+			width: 90%;
+			right: -10%;
+			opacity: 0.6;
+		}
+
+		.image-panel .section-content {
+			max-width: 100%;
+		}
+	}
+</style>
