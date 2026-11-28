@@ -1,22 +1,25 @@
 @font-face {
-	font-family: 'Inter';
-	src: url('/fonts/inter-latin.woff2') format('woff2');
+	font-family: 'Work Sans';
+	src: url('/fonts/work-sans-latin.woff2') format('woff2');
 	font-style: normal;
-	font-weight: 300 800;
+	font-weight: 100 900;
 	font-display: swap;
 }
 
+/* Fraunces pairs a warm, old-style serif structure with a contemporary, */
+/* variable-width wordmark feel — the pairing used across modern */
+/* farm-to-table and craft-cocktail branding for a "rustic but current" look. */
 @font-face {
-	font-family: 'Playfair Display';
-	src: url('/fonts/playfair-display-latin.woff2') format('woff2');
+	font-family: 'Fraunces';
+	src: url('/fonts/fraunces-latin.woff2') format('woff2');
 	font-style: normal;
-	font-weight: 400 900;
+	font-weight: 100 900;
 	font-display: swap;
 }
 
 :root {
-	--font-family: 'Inter', -apple-system, 'Segoe UI', Arial, sans-serif;
-	--font-family-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+	--font-family: 'Work Sans', -apple-system, 'Segoe UI', Arial, sans-serif;
+	--font-family-heading: 'Fraunces', Georgia, 'Times New Roman', serif;
 	--font-size-body: 1.0625rem;
 
 	/* A warm, well-worn palette: polished brass, aged wine, and dark walnut, */
@@ -118,7 +121,8 @@ h4,
 h5,
 h6 {
 	font-family: var(--font-family-heading);
-	font-weight: 700;
+	font-weight: 600;
+	font-optical-sizing: auto;
 }
 
 button,

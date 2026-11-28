@@ -12,7 +12,7 @@ site rather than a verified employment history.
 /
 ├── public/
 │   ├── favicon.svg
-│   ├── fonts/            # Self-hosted Inter & Playfair Display (OFL licenses included)
+│   ├── fonts/            # Self-hosted Fraunces & Work Sans (OFL licenses included)
 │   └── images/           # Free-to-use Unsplash photography (see below)
 ├── src
 │   ├── components
@@ -64,11 +64,15 @@ wine red (`--color-secondary`), and a dark walnut background
 by years on the job. All tokens live in `:root` in `src/global.css`; update
 them there to change the theme consistently.
 
-Headings use the self-hosted serif **Playfair Display** (a menu-like,
-old-fashioned feel); body text uses the self-hosted **Inter**. Both are
+Headings use the self-hosted variable serif **Fraunces**, whose warm,
+flared ink-trap letterforms read as rustic and editorial while its variable
+optical-size axis keeps it sharp and current at display sizes — a pairing
+widely used in modern farm-to-table and craft-cocktail branding. Body text
+uses the self-hosted **Work Sans**, a clean geometric grotesque for a
+contemporary, "millennial modern" feel. Both are
 Latin-subset variable WOFF2 fonts downloaded from Google Fonts with their
-SIL Open Font Licenses included as `OFL-Inter.txt` and
-`OFL-Playfair-Display.txt` in `public/fonts`. Visitors make no external font
+SIL Open Font Licenses included as `OFL-Fraunces.txt` and
+`OFL-Work-Sans.txt` in `public/fonts`. Visitors make no external font
 requests.
 
 A `.leather-panel` utility class (`src/global.css`) lines cards and panels
